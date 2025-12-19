@@ -1,0 +1,219 @@
+JOBSHEET 14 – FUNGSI REKURSIF
+Dasar Pemrograman
+
+
+--------------------------------------------------
+PERCOBAAN 1
+Menghitung Faktorial (Rekursif & Iteratif)
+
+
+SOAL:
+1. Buat fungsi faktorialRekursif()
+2. Buat fungsi faktorialIteratif()
+3. Panggil kedua fungsi di main
+4. Jalankan dan amati hasilnya
+
+KODE PROGRAM (Percobaan1.java):
+
+public class Percobaan1 {
+
+    static int faktorialRekursif(int n) {
+        if (n == 1) {
+            return 1;
+        } else {
+            return n * faktorialRekursif(n - 1);
+        }
+    }
+
+    static int faktorialIteratif(int n) {
+        int hasil = 1;
+        for (int i = 1; i <= n; i++) {
+            hasil *= i;
+        }
+        return hasil;
+    }
+
+    public static void main(String[] args) {
+        int angka = 5;
+        System.out.println("Faktorial Rekursif: " + faktorialRekursif(angka));
+        System.out.println("Faktorial Iteratif: " + faktorialIteratif(angka));
+    }
+}
+
+PERTANYAAN & JAWABAN:
+
+1. Apa yang dimaksud dengan fungsi rekursif?
+Jawab:
+Fungsi rekursif adalah fungsi yang memanggil dirinya sendiri sampai mencapai kondisi berhenti (base case).
+
+2. Apakah hasil fungsi rekursif dan iteratif sama? Jelaskan!
+Jawab:
+Hasilnya sama, yaitu 120. Perbedaannya terletak pada alur program.
+Rekursif menggunakan pemanggilan fungsi berulang, sedangkan iteratif menggunakan perulangan.
+
+--------------------------------------------------
+PERCOBAAN 2
+Menghitung Pangkat dengan Rekursif
+
+
+SOAL:
+1. Buat fungsi hitungPangkat()
+2. Gunakan Scanner untuk input
+3. Tampilkan hasil perhitungan
+4. Cetak deret perhitungan pangkat
+
+KODE PROGRAM (Percobaan2.java):
+
+import java.util.Scanner;
+
+public class Percobaan2 {
+
+    static int hitungPangkat(int bilangan, int pangkat) {
+        if (pangkat == 0) {
+            return 1;
+        } else {
+            return bilangan * hitungPangkat(bilangan, pangkat - 1);
+        }
+    }
+
+    static void cetakDeret(int bilangan, int pangkat) {
+        if (pangkat == 0) {
+            System.out.print("1");
+        } else {
+            System.out.print(bilangan + " x ");
+            cetakDeret(bilangan, pangkat - 1);
+        }
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        int bilangan, pangkat;
+
+        System.out.print("Masukkan bilangan: ");
+        bilangan = sc.nextInt();
+        System.out.print("Masukkan pangkat: ");
+        pangkat = sc.nextInt();
+
+        System.out.print("Deret perhitungan: ");
+        cetakDeret(bilangan, pangkat);
+        System.out.println(" = " + hitungPangkat(bilangan, pangkat));
+    }
+}
+
+PERTANYAAN & JAWABAN:
+
+1. Sampai kapan pemanggilan fungsi rekursif dilakukan?
+Jawab:
+Pemanggilan fungsi dilakukan sampai nilai pangkat sama dengan 0, karena kondisi tersebut merupakan base case.
+
+2. Contoh output:
+hitungPangkat(2,5)
+2 x 2 x 2 x 2 x 2 x 1 = 32
+
+--------------------------------------------------
+PERCOBAAN 3
+Perhitungan Laba Investasi dengan Rekursif
+
+
+SOAL:
+1. Buat fungsi hitungLaba()
+2. Laba ditentukan sebesar 11% per tahun
+3. Gunakan input saldo dan tahun
+4. Tampilkan saldo akhir
+
+KODE PROGRAM (Percobaan3.java):
+
+import java.util.Scanner;
+
+public class Percobaan3 {
+
+    static double hitungLaba(double saldo, int tahun) {
+        if (tahun == 0) {
+            return saldo;
+        } else {
+            return 1.11 * hitungLaba(saldo, tahun - 1);
+        }
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        double saldoAwal;
+        int tahun;
+
+        System.out.print("Masukkan saldo awal: ");
+        saldoAwal = sc.nextDouble();
+        System.out.print("Masukkan lama investasi (tahun): ");
+        tahun = sc.nextInt();
+
+        System.out.println("Saldo akhir: " + hitungLaba(saldoAwal, tahun));
+    }
+}
+
+PERTANYAAN & JAWABAN:
+
+1. Tentukan base case dan recursion call!
+Jawab:
+Base case:
+tahun == 0 → return saldo
+
+Recursion call:
+1.11 * hitungLaba(saldo, tahun - 1)
+
+2. Trace hitungLaba(100000,3)
+Jawab:
+Ekspansi:
+hitungLaba(100000,3)
+= 1.11 * hitungLaba(100000,2)
+= 1.11 * (1.11 * hitungLaba(100000,1))
+= 1.11 * (1.11 * (1.11 * hitungLaba(100000,0)))
+
+Substitusi:
+= 1.11 x 1.11 x 1.11 x 100000
+= 136763
+
+--------------------------------------------------
+TUGAS AKHIR
+Menjumlahkan 1 sampai N (Rekursif & Iteratif)
+
+
+SOAL:
+Buat program untuk menghitung total:
+1 + 2 + 3 + ... + N
+menggunakan fungsi rekursif dan iteratif.
+
+KODE PROGRAM:
+
+import java.util.Scanner;
+
+public class TugasRekursifIteratif {
+
+    static int totalRekursif(int n) {
+        if (n == 1) {
+            return 1;
+        } else {
+            return n + totalRekursif(n - 1);
+        }
+    }
+
+    static int totalIteratif(int n) {
+        int total = 0;
+        for (int i = 1; i <= n; i++) {
+            total += i;
+        }
+        return total;
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Masukkan nilai N: ");
+        int n = sc.nextInt();
+
+        System.out.println("Total Rekursif: " + totalRekursif(n));
+        System.out.println("Total Iteratif: " + totalIteratif(n));
+    }
+}
+
+
